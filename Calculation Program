@@ -1,0 +1,60 @@
+# A well-structured command-line calculator in Python
+
+def add(x, y):
+    return x + y
+
+def subtract(x, y):
+    return x - y
+
+def multiply(x, y):
+    return x * y
+
+def divide(x, y):
+    if y == 0:
+        return "Error: Cannot divide by zero."
+    return x / y
+
+def get_number(prompt):
+    while True:
+        try:
+            # Try to convert the user's input to a float
+            num = float(input(prompt))
+            return num
+        except ValueError:
+            # If the conversion fails, print an error and loop again
+            print("Invalid input. Please enter a valid number.")
+
+def main():
+    print("Welcome to the Python CLI Calculator!")
+    print("=" * 30)
+    while True:
+        num1 = get_number("Enter the first number: ")
+        operation = input("Enter the operation (+, -, *, /): ").strip()
+        while operation not in ['+', '-', '*', '/']:
+            print("Invalid operation. Please choose from +, -, *, /")
+            operation = input("Enter the operation (+, -, *, /): ").strip()
+            
+        num2 = get_number("Enter the second number: ")
+        result = None
+        if operation == '+':
+            result = add(num1, num2)
+        elif operation == '-':
+            result = subtract(num1, num2)
+        elif operation == '*':
+            result = multiply(num1, num2)
+        elif operation == '/':
+            result = divide(num1, num2)
+
+        print("-" * 30)
+        print(f"Result: {num1} {operation} {num2} = {result}")
+        print("-" * 30)
+
+        next_calc = input("Do you want to perform another calculation? (yes/no): ")
+        
+        if next_calc.lower().strip() not in ['yes', 'y']:
+            break
+
+    print("\nThank you for using the calculator. Goodbye!")
+
+if __name__ == "__main__":
+    main()
